@@ -1,0 +1,1497 @@
+
+Setting environment for using XAMPP for Windows.
+brown@DESKTOP-2LPR91P c:\users\brown\desktop\new folder (4)
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 15
+Server version: 10.4.11-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| assignment         |
+| citizen_db         |
+| information_schema |
+| mysql              |
+| performance_schema |
+| phpmyadmin         |
+| test               |
++--------------------+
+7 rows in set (0.001 sec)
+
+MariaDB [(none)]> use assignment;
+Database changed
+MariaDB [assignment]> show tables;
++----------------------+
+| Tables_in_assignment |
++----------------------+
+| departments          |
+| employee             |
+| employee_projects    |
+| projects             |
++----------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [assignment]> show tables;
++----------------------+
+| Tables_in_assignment |
++----------------------+
+| departments          |
+| employee             |
+| employee_projects    |
+| projects             |
++----------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [assignment]> select* from deparments;
+ERROR 1146 (42S02): Table 'assignment.deparments' doesn't exist
+MariaDB [assignment]> select* from departments;
++---------------+--------------------------+
+| department_id | department_name          |
++---------------+--------------------------+
+|             1 | human resources          |
+|             2 | finance                  |
+|             3 | information technology   |
+|             4 | marketing                |
+|             5 | legal                    |
+|             6 | operations               |
+|             7 | customer service         |
+|             8 | sales                    |
+|             9 | research and development |
+|            10 | procurement              |
++---------------+--------------------------+
+10 rows in set (0.000 sec)
+
+MariaDB [assignment]> select*  from employees;
+ERROR 1146 (42S02): Table 'assignment.employees' doesn't exist
+MariaDB [assignment]> select*  from employee;
++-------------+------------+-----------+---------------------------+------------+--------+---------------+
+| employee_id | first_name | last_name | email                     | hire_date  | salary | department_id |
++-------------+------------+-----------+---------------------------+------------+--------+---------------+
+|         101 | alice      | johnson   | alice.johnson@company.com | 2015-03-15 |   4500 |             1 |
+|         102 | bob        | smith     | bob.smith@company.com     | 2018-06-23 |   5200 |             3 |
+|         103 | carol      | adams     | carol.adams@company.com   | 2012-09-10 |   6700 |             2 |
+|         104 | david      | lee       | david.lee@company.com     | 2020-01-05 |   3800 |             4 |
+|         105 | eve        | martins   | eve.martins@company.com   | 2019-12-11 |   4000 |             3 |
+|         106 | frank      | green     | frank.green@company.com   | 2017-07-08 |   6000 |             8 |
+|         107 | grace      | brown     | grace.brown@company.com   | 2014-11-02 |   4900 |             5 |
+|         108 | hank       | wilson    | hank.wilson@company.com   | 2013-02-17 |   3100 |             6 |
+|         109 | ivy        | clark     | ivy.clark@company.com     | 2021-08-30 |   2700 |             9 |
+|         110 | jake       | white     | jake.white@company.com    | 2022-05-19 |   3600 |             7 |
++-------------+------------+-----------+---------------------------+------------+--------+---------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select* from projects;
++------------+---------------------------+------------+------------+
+| project_id | project_name              | start_date | end_date   |
++------------+---------------------------+------------+------------+
+|        201 | hr revamp                 | 2023-01-01 | 0000-00-00 |
+|        202 | finance automation        | 2022-05-15 | 2023-04-30 |
+|        203 | it infrastructure upgrade | 2024-01-01 | NULL       |
+|        204 | marketing blitz 2025      | 2020-02-01 | 2025-06-30 |
+|        205 | legal compliance          | 2023-07-10 | 2024-01-10 |
+|        206 | customer portal           | 2021-01-11 | 2022-10-31 |
+|        207 | sales booster             | 2022-04-01 | 2023-03-31 |
+|        208 | R&D pilot                 | 2025-01-01 | NULL       |
+|        209 | procurement streamline    | 2024-03-15 | 2024-11-15 |
+|        210 | operations streamline     | 2022-09-01 | 2023-09-01 |
++------------+---------------------------+------------+------------+
+10 rows in set (0.000 sec)
+
+MariaDB [assignment]> select* from employee_projects;
++-------------+------------+---------------+
+| employee_id | project_id | assigned_date |
++-------------+------------+---------------+
+|         101 |        201 | 2023-01-10    |
+|         102 |        203 | 2024-01-05    |
+|         103 |        202 | 2022-05-20    |
+|         104 |        204 | 2025-02-10    |
+|         105 |        203 | 2024-01-07    |
+|         106 |        207 | 2022-04-15    |
+|         107 |        205 | 2023-07-15    |
+|         108 |        210 | 2022-09-10    |
+|         109 |        208 | 2025-01-10    |
+|         110 |        206 | 2021-11-05    |
++-------------+------------+---------------+
+10 rows in set (0.000 sec)
+
+MariaDB [assignment]> select concat(first_name,'  ',last_name)as full_name from employee;
++----------------+
+| full_name      |
++----------------+
+| alice  johnson |
+| bob  smith     |
+| carol  adams   |
+| david  lee     |
+| eve  martins   |
+| frank  green   |
+| grace  brown   |
+| hank  wilson   |
+| ivy  clark     |
+| jake  white    |
++----------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select lower(first_name)as first_name_lower,lower(last_name)as last_name_lower from employee;
++------------------+-----------------+
+| first_name_lower | last_name_lower |
++------------------+-----------------+
+| alice            | johnson         |
+| bob              | smith           |
+| carol            | adams           |
+| david            | lee             |
+| eve              | martins         |
+| frank            | green           |
+| grace            | brown           |
+| hank             | wilson          |
+| ivy              | clark           |
+| jake             | white           |
++------------------+-----------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select substring(first_name,1,3)as short_name from employee;
++------------+
+| short_name |
++------------+
+| ali        |
+| bob        |
+| car        |
+| dav        |
+| eve        |
+| fra        |
+| gra        |
+| han        |
+| ivy        |
+| jak        |
++------------+
+10 rows in set (0.000 sec)
+
+MariaDB [assignment]> select replace (email,'@company.com','@org.com')as updated_emailfrom employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'employee' at line 1
+MariaDB [assignment]> select replace (email,'@company.com','@org.com')as updated_email from employee;
++-----------------------+
+| updated_email         |
++-----------------------+
+| alice.johnson@org.com |
+| bob.smith@org.com     |
+| carol.adams@org.com   |
+| david.lee@org.com     |
+| eve.martins@org.com   |
+| frank.green@org.com   |
+| grace.brown@org.com   |
+| hank.wilson@org.com   |
+| ivy.clark@org.com     |
+| jake.white@org.com    |
++-----------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select trim(' hello sql ')as trimmed_string;
++----------------+
+| trimmed_string |
++----------------+
+| hello sql      |
++----------------+
+1 row in set (0.000 sec)
+
+MariaDB [assignment]> select length(concat(first_name,last_name))as full_name_length from employee;
++------------------+
+| full_name_length |
++------------------+
+|               12 |
+|                8 |
+|               10 |
+|                8 |
+|               10 |
+|               10 |
+|               10 |
+|               10 |
+|                8 |
+|                9 |
++------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select instr(email,'@')as at_position from employee;
++-------------+
+| at_position |
++-------------+
+|          14 |
+|          10 |
+|          12 |
+|          10 |
+|          12 |
+|          12 |
+|          12 |
+|          12 |
+|          10 |
+|          11 |
++-------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> alter table employee add gender varchar(100);
+Query OK, 0 rows affected (0.139 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [assignment]> select
+    -> case where gender='male' then concat('mr.',first_name,'  ',last_name)
+    -> when gender='female'then concat(mrs,first_name,'  ',last_name)
+    -> else concat (first_name,'  ',last_name)
+    -> end as titled_name from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'where gender='male' then concat('mr.',first_name,'  ',last_name)
+when gender='fe' at line 2
+MariaDB [assignment]> end as titled_name from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'end as titled_name from employee' at line 1
+MariaDB [assignment]> end as titled_name from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'end as titled_name from employee' at line 1
+MariaDB [assignment]> select case when gender = 'male' then concat('mr',first_name,'  'last_name) and when gender = 'female' then concat('mrs',first_name,'  ',last_name) else concat(first_name,'  ',last_name) end as titled-name from employee;
+ERROR 1583 (42000): Incorrect parameters in the call to native function 'concat'
+MariaDB [assignment]> select case when gender = 'male' then concat('mr',first_name,'  'last_name) when gender = 'female' then concat('mrs',first_name,'  ',last_name) else concat(first_name,'  ',last_name) end as titled-name from employee;
+ERROR 1583 (42000): Incorrect parameters in the call to native function 'concat'
+MariaDB [assignment]> select upper(project_name) as project_upper from projects;
++---------------------------+
+| project_upper             |
++---------------------------+
+| HR REVAMP                 |
+| FINANCE AUTOMATION        |
+| IT INFRASTRUCTURE UPGRADE |
+| MARKETING BLITZ 2025      |
+| LEGAL COMPLIANCE          |
+| CUSTOMER PORTAL           |
+| SALES BOOSTER             |
+| R&D PILOT                 |
+| PROCUREMENT STREAMLINE    |
+| OPERATIONS STREAMLINE     |
++---------------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select replace(project_name,'-',' ')as cleaned_project_name from projects;
++---------------------------+
+| cleaned_project_name      |
++---------------------------+
+| hr revamp                 |
+| finance automation        |
+| it infrastructure upgrade |
+| marketing blitz 2025      |
+| legal compliance          |
+| customer portal           |
+| sales booster             |
+| R&D pilot                 |
+| procurement streamline    |
+| operations streamline     |
++---------------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select concat('emp',first_name,' ',last-name,'(',department_name,')')as label from employee e
+    -> join departments d on e.department_id=d.department_id;
+ERROR 1054 (42S22): Unknown column 'last' in 'field list'
+MariaDB [assignment]> select email,length(email) as email_length from employee;
++---------------------------+--------------+
+| email                     | email_length |
++---------------------------+--------------+
+| alice.johnson@company.com |           25 |
+| bob.smith@company.com     |           21 |
+| carol.adams@company.com   |           23 |
+| david.lee@company.com     |           21 |
+| eve.martins@company.com   |           23 |
+| frank.green@company.com   |           23 |
+| grace.brown@company.com   |           23 |
+| hank.wilson@company.com   |           23 |
+| ivy.clark@company.com     |           21 |
+| jake.white@company.com    |           22 |
++---------------------------+--------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select substring-index(email,'1') as extracted_name from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'index(email,'1') as extracted_name from employee' at line 1
+MariaDB [assignment]> select substring-index(email,'@',1) as extracted_name from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'index(email,'@',1) as extracted_name from employee' at line 1
+MariaDB [assignment]> select substring-index(email,'@',1)as extracted_name from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'index(email,'@',1)as extracted_name from employee' at line 1
+MariaDB [assignment]> select substring_index(email,'@',1) as extracted_name from employee;;
++----------------+
+| extracted_name |
++----------------+
+| alice.johnson  |
+| bob.smith      |
+| carol.adams    |
+| david.lee      |
+| eve.martins    |
+| frank.green    |
+| grace.brown    |
+| hank.wilson    |
+| ivy.clark      |
+| jake.white     |
++----------------+
+10 rows in set (0.001 sec)
+
+ERROR: No query specified
+
+MariaDB [assignment]> select concat(upper(last_name),',',first_name) as formatted_name from employee;
++----------------+
+| formatted_name |
++----------------+
+| JOHNSON,alice  |
+| SMITH,bob      |
+| ADAMS,carol    |
+| LEE,david      |
+| MARTINS,eve    |
+| GREEN,frank    |
+| BROWN,grace    |
+| WILSON,hank    |
+| CLARK,ivy      |
+| WHITE,jake     |
++----------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select
+    -> concat(first_name,' ',last_name,
+    -> case
+    -> when ep.project_id is not null and p.end_date is null then'(active)'else ''and)as name_status
+    -> from employee e left join employee_projects ep on e.employee_id = ep.employee id
+    -> left join projects p on ep.project_id = p.project_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')as name_status
+from employee e left join employee_projects ep on e.employee_id ' at line 4
+MariaDB [assignment]> select first_name, last_name, round(salary) as rounded_salary from employee;
++------------+-----------+----------------+
+| first_name | last_name | rounded_salary |
++------------+-----------+----------------+
+| alice      | johnson   |           4500 |
+| bob        | smith     |           5200 |
+| carol      | adams     |           6700 |
+| david      | lee       |           3800 |
+| eve        | martins   |           4000 |
+| frank      | green     |           6000 |
+| grace      | brown     |           4900 |
+| hank       | wilson    |           3100 |
+| ivy        | clark     |           2700 |
+| jake       | white     |           3600 |
++------------+-----------+----------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select first_name< last_name from employee where mod(round(salary),2) = 0;
++-----------------------+
+| first_name< last_name |
++-----------------------+
+|                     1 |
+|                     1 |
+|                     0 |
+|                     1 |
+|                     1 |
+|                     1 |
+|                     0 |
+|                     1 |
+|                     0 |
+|                     1 |
++-----------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select project_name, datediff(end_date, start_date)as duration_daysfrom projects where end_date is not null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'projects where end_date is not null' at line 1
+MariaDB [assignment]> select project_name,datediff(end_date, start_date)as duration_daysfrom projects where end_date is not null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'projects where end_date is not null' at line 1
+MariaDB [assignment]> select project_name,datediff(end_date,start_date)as duration_daysfrom projects where end_date is not null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'projects where end_date is not null' at line 1
+MariaDB [assignment]> select project_name,datediff(end_date,start_date)as duration_daysfrom projects where end_date is not null;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'projects where end_date is not null' at line 1
+MariaDB [assignment]> select abs(e1.salary - e2.salary) as salary_diff from employee e1 join employee e2 on e1.first_name = 'alice' and e2.first_name ='bob';
++-------------+
+| salary_diff |
++-------------+
+|         700 |
++-------------+
+1 row in set (0.002 sec)
+
+MariaDB [assignment]> select first_name, salary, salary * power(1,10,1) as increased_salary from employee;
+ERROR 1582 (42000): Incorrect parameter count in the call to native function 'power'
+MariaDB [assignment]> select round(rand() * 1000) as random id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'id' at line 1
+MariaDB [assignment]> select round(rand() * 1000) as random id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'id' at line 1
+MariaDB [assignment]> select round(rand() * 1000) as random_id;
++-----------+
+| random_id |
++-----------+
+|       157 |
++-----------+
+1 row in set (0.091 sec)
+
+MariaDB [assignment]> select first_name, salary, ceil(salary) as ceil_salary, floor(salary) as floor_salary from employee;
++------------+--------+-------------+--------------+
+| first_name | salary | ceil_salary | floor_salary |
++------------+--------+-------------+--------------+
+| alice      |   4500 |        4500 |         4500 |
+| bob        |   5200 |        5200 |         5200 |
+| carol      |   6700 |        6700 |         6700 |
+| david      |   3800 |        3800 |         3800 |
+| eve        |   4000 |        4000 |         4000 |
+| frank      |   6000 |        6000 |         6000 |
+| grace      |   4900 |        4900 |         4900 |
+| hank       |   3100 |        3100 |         3100 |
+| ivy        |   2700 |        2700 |         2700 |
+| jake       |   3600 |        3600 |         3600 |
++------------+--------+-------------+--------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> alter table employee add phone_number varchar(15);
+Query OK, 0 rows affected (0.171 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [assignment]> update employee set phone_number = '0789123456';
+Query OK, 10 rows affected (0.025 sec)
+Rows matched: 10  Changed: 10  Warnings: 0
+
+MariaDB [assignment]> select first_name, phone_number, length(phone_number) as digits from employee;
++------------+--------------+--------+
+| first_name | phone_number | digits |
++------------+--------------+--------+
+| alice      | 0789123456   |     10 |
+| bob        | 0789123456   |     10 |
+| carol      | 0789123456   |     10 |
+| david      | 0789123456   |     10 |
+| eve        | 0789123456   |     10 |
+| frank      | 0789123456   |     10 |
+| grace      | 0789123456   |     10 |
+| hank       | 0789123456   |     10 |
+| ivy        | 0789123456   |     10 |
+| jake       | 0789123456   |     10 |
++------------+--------------+--------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select first_name, salary,
+    -> case
+    -> when salary >=5000 then'high'
+    -> when salary >= 5000 then 'high'
+    -> when salary >= 3000 then 'medium'
+    -> else 'low'
+    -> end as salary_category from employee;
++------------+--------+-----------------+
+| first_name | salary | salary_category |
++------------+--------+-----------------+
+| alice      |   4500 | medium          |
+| bob        |   5200 | high            |
+| carol      |   6700 | high            |
+| david      |   3800 | medium          |
+| eve        |   4000 | medium          |
+| frank      |   6000 | high            |
+| grace      |   4900 | medium          |
+| hank       |   3100 | medium          |
+| ivy        |   2700 | low             |
+| jake       |   3600 | medium          |
++------------+--------+-----------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select first_name, salary, length(floor(salary)) as digit_count from employee;
++------------+--------+-------------+
+| first_name | salary | digit_count |
++------------+--------+-------------+
+| alice      |   4500 |           4 |
+| bob        |   5200 |           4 |
+| carol      |   6700 |           4 |
+| david      |   3800 |           4 |
+| eve        |   4000 |           4 |
+| frank      |   6000 |           4 |
+| grace      |   4900 |           4 |
+| hank       |   3100 |           4 |
+| ivy        |   2700 |           4 |
+| jake       |   3600 |           4 |
++------------+--------+-------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select current_date() as today;
++------------+
+| today      |
++------------+
+| 2025-08-04 |
++------------+
+1 row in set (0.000 sec)
+
+MariaDB [assignment]> select first_name, datediff(curdate(), hire_date) as days_worked from employee;
++------------+-------------+
+| first_name | days_worked |
++------------+-------------+
+| alice      |        3795 |
+| bob        |        2599 |
+| carol      |        4711 |
+| david      |        2038 |
+| eve        |        2063 |
+| frank      |        2949 |
+| grace      |        3928 |
+| hank       |        4551 |
+| ivy        |        1435 |
+| jake       |        1173 |
++------------+-------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select* from employee where year(hire_date) = year(curdate());
+Empty set (0.001 sec)
+
+MariaDB [assignment]> select now() as current_datetime;
++---------------------+
+| current_datetime    |
++---------------------+
+| 2025-08-04 04:16:05 |
++---------------------+
+1 row in set (0.000 sec)
+
+MariaDB [assignment]> select first_name,
+    -> year(hire_date) as hire_year,
+    -> month(hire_date) as hire_month,
+    -> day(hire_date) as hire_day from employee;
++------------+-----------+------------+----------+
+| first_name | hire_year | hire_month | hire_day |
++------------+-----------+------------+----------+
+| alice      |      2015 |          3 |       15 |
+| bob        |      2018 |          6 |       23 |
+| carol      |      2012 |          9 |       10 |
+| david      |      2020 |          1 |        5 |
+| eve        |      2019 |         12 |       11 |
+| frank      |      2017 |          7 |        8 |
+| grace      |      2014 |         11 |        2 |
+| hank       |      2013 |          2 |       17 |
+| ivy        |      2021 |          8 |       30 |
+| jake       |      2022 |          5 |       19 |
++------------+-----------+------------+----------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select* from employee where hire_date < '2020-01-01';
++-------------+------------+-----------+---------------------------+------------+--------+---------------+--------+--------------+
+| employee_id | first_name | last_name | email                     | hire_date  | salary | department_id | gender | phone_number |
++-------------+------------+-----------+---------------------------+------------+--------+---------------+--------+--------------+
+|         101 | alice      | johnson   | alice.johnson@company.com | 2015-03-15 |   4500 |             1 | NULL   | 0789123456   |
+|         102 | bob        | smith     | bob.smith@company.com     | 2018-06-23 |   5200 |             3 | NULL   | 0789123456   |
+|         103 | carol      | adams     | carol.adams@company.com   | 2012-09-10 |   6700 |             2 | NULL   | 0789123456   |
+|         105 | eve        | martins   | eve.martins@company.com   | 2019-12-11 |   4000 |             3 | NULL   | 0789123456   |
+|         106 | frank      | green     | frank.green@company.com   | 2017-07-08 |   6000 |             8 | NULL   | 0789123456   |
+|         107 | grace      | brown     | grace.brown@company.com   | 2014-11-02 |   4900 |             5 | NULL   | 0789123456   |
+|         108 | hank       | wilson    | hank.wilson@company.com   | 2013-02-17 |   3100 |             6 | NULL   | 0789123456   |
++-------------+------------+-----------+---------------------------+------------+--------+---------------+--------+--------------+
+7 rows in set (0.001 sec)
+
+MariaDB [assignment]> select* from projects where end_date is not null
+    -> and end_date >= curdate() - interval 30 day;
+Empty set (0.001 sec)
+
+MariaDB [assignment]> select project_name, datediff(end_date, start_date) as total_days from projects where end_date is not null;
++------------------------+------------+
+| project_name           | total_days |
++------------------------+------------+
+| hr revamp              |       NULL |
+| finance automation     |        350 |
+| marketing blitz 2025   |       1976 |
+| legal compliance       |        184 |
+| customer portal        |        658 |
+| sales booster          |        364 |
+| procurement streamline |        245 |
+| operations streamline  |        365 |
++------------------------+------------+
+8 rows in set (0.001 sec)
+
+MariaDB [assignment]> select concat(date_format('2025-07-23', '%'), ' ',
+    -> day('2025-07-23'), ', ',
+    -> year('2025-07-23') as formatted_date;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 3
+MariaDB [assignment]> select project_name,
+    -> case
+    -> when end_date is null then 'ongoing'
+    -> else 'completed'
+    -> end as status from projects;
++---------------------------+-----------+
+| project_name              | status    |
++---------------------------+-----------+
+| hr revamp                 | completed |
+| finance automation        | completed |
+| it infrastructure upgrade | ongoing   |
+| marketing blitz 2025      | completed |
+| legal compliance          | completed |
+| customer portal           | completed |
+| sales booster             | completed |
+| R&D pilot                 | ongoing   |
+| procurement streamline    | completed |
+| operations streamline     | completed |
++---------------------------+-----------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select first_name, salary,
+    -> case
+    -> when salary >= 5000 then 'high'
+    -> when salary >= 3000 then 'medium'
+    -> else 'low'
+    -> end as salary_label from employee;
+ERROR 2006 (HY000): MySQL server has gone away
+No connection. Trying to reconnect...
+Connection id:    16
+Current database: assignment
+
++------------+--------+--------------+
+| first_name | salary | salary_label |
++------------+--------+--------------+
+| alice      |   4500 | medium       |
+| bob        |   5200 | high         |
+| carol      |   6700 | high         |
+| david      |   3800 | medium       |
+| eve        |   4000 | medium       |
+| frank      |   6000 | high         |
+| grace      |   4900 | medium       |
+| hank       |   3100 | medium       |
+| ivy        |   2700 | low          |
+| jake       |   3600 | medium       |
++------------+--------+--------------+
+10 rows in set (0.011 sec)
+
+MariaDB [assignment]> select first_name, coalesce(email, 'no email') as checked_email from employee;
++------------+---------------------------+
+| first_name | checked_email             |
++------------+---------------------------+
+| alice      | alice.johnson@company.com |
+| bob        | bob.smith@company.com     |
+| carol      | carol.adams@company.com   |
+| david      | david.lee@company.com     |
+| eve        | eve.martins@company.com   |
+| frank      | frank.green@company.com   |
+| grace      | grace.brown@company.com   |
+| hank       | hank.wilson@company.com   |
+| ivy        | ivy.clark@company.com     |
+| jake       | jake.white@company.com    |
++------------+---------------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select first_name, hire_date,
+    -> case
+    -> when hire_date < '2015-01-01' then 'veteran'
+    -> else 'new'
+    -> end as employee_type from employee;
++------------+------------+---------------+
+| first_name | hire_date  | employee_type |
++------------+------------+---------------+
+| alice      | 2015-03-15 | new           |
+| bob        | 2018-06-23 | new           |
+| carol      | 2012-09-10 | veteran       |
+| david      | 2020-01-05 | new           |
+| eve        | 2019-12-11 | new           |
+| frank      | 2017-07-08 | new           |
+| grace      | 2014-11-02 | veteran       |
+| hank       | 2013-02-17 | veteran       |
+| ivy        | 2021-08-30 | new           |
+| jake       | 2022-05-19 | new           |
++------------+------------+---------------+
+10 rows in set (0.001 sec)
+
+MariaDB [assignment]> select first_name, d.department_name, coalesce(salary, 3000) as adjusted_salary from employee;
+ERROR 1054 (42S22): Unknown column 'd.department_name' in 'field list'
+MariaDB [assignment]> SELECT e.first_name,
+    ->   CASE
+    ->     WHEN ep.project_id IS NULL THEN 'Unassigned'
+    ->     ELSE 'Assigned'
+    ->   END AS project_status
+    -> FROM employees e
+    -> LEFT JOIN employee_projects ep ON e.employee_id = ep.employee_id;
+ERROR 1146 (42S02): Table 'assignment.employees' doesn't exist
+MariaDB [assignment]> SELECT first_name, salary,
+    ->   CASE
+    ->     WHEN salary >= 6000 THEN '30%'
+    ->     WHEN salary >= 4000 THEN '20%'
+    ->     ELSE '10%'
+    ->   END AS tax_band
+    -> FROM employees;
+ERROR 1146 (42S02): Table 'assignment.employees' doesn't exist
+MariaDB [assignment]> select e.first_name,
+    -> case
+    -> when ep.project_id is null then 'unassigned' else 'addignment' end as oroject_status from employee e;
+ERROR 1054 (42S22): Unknown column 'ep.project_id' in 'field list'
+MariaDB [assignment]> select first_name, salary, case when salary >= 6000 then '30% when salary >= 4000 then '20%' else '10%' end as tax_band from employee;
+    '> SELECT first_name, salary,
+    '>   CASE
+    '>     WHEN salary >= 6000 THEN '30%'
+    '>     WHEN salary >= 4000 THEN '20%'
+    '>     ELSE '10%'
+    '>   END AS tax_band
+    '> FROM employees;
+    '> Setting environment for using XAMPP for Windows.
+    '> brown@DESKTOP-2LPR91P c:\users\brown\desktop\new folder (4)
+    '> # mysql -u root -p
+    '> Enter password:
+    '> Welcome to the MariaDB monitor.  Commands end with ; or \g.
+    '> Your MariaDB connection id is 15
+    '> Server version: 10.4.11-MariaDB mariadb.org binary distribution
+    '>
+    '> Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+    '>
+    '> Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '20%' else '10%' end as tax_band from employee;
+SELECT first_name, salary,
+  CASE' at line 1
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '\c' to clear the current input statement.'' at line 1
+    ->
+    -> MariaDB [(none)]> show databases;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' or '
+
+MariaDB [(none)]> show databases' at line 1
+MariaDB [assignment]> +--------------------+
+    -> | Database           |
+    -> +--------------------+
+    -> | assignment         |
+    -> | citizen_db         |
+    -> | information_schema |
+    -> | mysql              |
+    -> | performance_schema |
+    -> | phpmyadmin         |
+    -> | test               |
+    -> +--------------------+
+    -> 7 rows in set (0.001 sec)
+    ->
+    -> MariaDB [(none)]> use assignment;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+--------------------+
+| Database           |
++--------------------+
+| assignmen' at line 1
+MariaDB [assignment]> Database changed
+    -> MariaDB [assignment]> show tables;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'Database changed
+MariaDB [assignment]> show tables' at line 1
+MariaDB [assignment]> +----------------------+
+    -> | Tables_in_assignment |
+    -> +----------------------+
+    -> | departments          |
+    -> | employee             |
+    -> | employee_projects    |
+    -> | projects             |
+    -> +----------------------+
+    -> 4 rows in set (0.001 sec)
+    ->
+    -> MariaDB [assignment]> show tables;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+----------------------+
+| Tables_in_assignment |
++----------------------+
+| dep' at line 1
+MariaDB [assignment]> +----------------------+
+    -> | Tables_in_assignment |
+    -> +----------------------+
+    -> | departments          |
+    -> | employee             |
+    -> | employee_projects    |
+    -> | projects             |
+    -> +----------------------+
+    -> 4 rows in set (0.001 sec)
+    ->
+    -> MariaDB [assignment]> select* from deparments;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+----------------------+
+| Tables_in_assignment |
++----------------------+
+| dep' at line 1
+MariaDB [assignment]> ERROR 1146 (42S02): Table 'assignment.deparments' doesn't exist
+    '> MariaDB [assignment]> select* from departments;
+    '> +---------------+--------------------------+
+    '> | department_id | department_name          |
+    '> +---------------+--------------------------+
+    '> |             1 | human resources          |
+    '> |             2 | finance                  |
+    '> |             3 | information technology   |
+    '> |             4 | marketing                |
+    '> |             5 | legal                    |
+    '> |             6 | operations               |
+    '> |             7 | customer service         |
+    '> |             8 | sales                    |
+    '> |             9 | research and development |
+    '> |            10 | procurement              |
+    '> +---------------+--------------------------+
+    '> 10 rows in set (0.000 sec)
+    '>
+    '> MariaDB [assignment]> select*  from employees;
+    '> ERROR 1146 (42S02): Table 'assignment.employees' doesn't exist
+    -> MariaDB [assignment]> select*  from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'ERROR 1146 (42S02): Table 'assignment.deparments' doesn't exist
+MariaDB [assignm' at line 1
+MariaDB [assignment]> +-------------+------------+-----------+---------------------------+------------+--------+---------------+
+    -> | employee_id | first_name | last_name | email                     | hire_date  | salary | department_id |
+    -> +-------------+------------+-----------+---------------------------+------------+--------+---------------+
+    -> |         101 | alice      | johnson   | alice.johnson@company.com | 2015-03-15 |   4500 |             1 |
+    -> |         102 | bob        | smith     | bob.smith@company.com     | 2018-06-23 |   5200 |             3 |
+    -> |         103 | carol      | adams     | carol.adams@company.com   | 2012-09-10 |   6700 |             2 |
+    -> |         104 | david      | lee       | david.lee@company.com     | 2020-01-05 |   3800 |             4 |
+    -> |         105 | eve        | martins   | eve.martins@company.com   | 2019-12-11 |   4000 |             3 |
+    -> |         106 | frank      | green     | frank.green@company.com   | 2017-07-08 |   6000 |             8 |
+    -> |         107 | grace      | brown     | grace.brown@company.com   | 2014-11-02 |   4900 |             5 |
+    -> |         108 | hank       | wilson    | hank.wilson@company.com   | 2013-02-17 |   3100 |             6 |
+    -> |         109 | ivy        | clark     | ivy.clark@company.com     | 2021-08-30 |   2700 |             9 |
+    -> |         110 | jake       | white     | jake.white@company.com    | 2022-05-19 |   3600 |             7 |
+    -> +-------------+------------+-----------+---------------------------+------------+--------+---------------+
+    -> 10 rows in set (0.001 sec)
+    ->
+    -> MariaDB [assignment]> select* from projects;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+-------------+------------+-----------+---------------------------+------------' at line 1
+MariaDB [assignment]> +------------+---------------------------+------------+------------+
+    -> | project_id | project_name              | start_date | end_date   |
+    -> +------------+---------------------------+------------+------------+
+    -> |        201 | hr revamp                 | 2023-01-01 | 0000-00-00 |
+    -> |        202 | finance automation        | 2022-05-15 | 2023-04-30 |
+    -> |        203 | it infrastructure upgrade | 2024-01-01 | NULL       |
+    -> |        204 | marketing blitz 2025      | 2020-02-01 | 2025-06-30 |
+    -> |        205 | legal compliance          | 2023-07-10 | 2024-01-10 |
+    -> |        206 | customer portal           | 2021-01-11 | 2022-10-31 |
+    -> |        207 | sales booster             | 2022-04-01 | 2023-03-31 |
+    -> |        208 | R&D pilot                 | 2025-01-01 | NULL       |
+    -> |        209 | procurement streamline    | 2024-03-15 | 2024-11-15 |
+    -> |        210 | operations streamline     | 2022-09-01 | 2023-09-01 |
+    -> +------------+---------------------------+------------+------------+
+    -> 10 rows in set (0.000 sec)
+    ->
+    -> MariaDB [assignment]> select* from employee_projects;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+------------+---------------------------+------------+------------+
+| project_i' at line 1
+MariaDB [assignment]> +-------------+------------+---------------+
+    -> | employee_id | project_id | assigned_date |
+    -> +-------------+------------+---------------+
+    -> |         101 |        201 | 2023-01-10    |
+    -> |         102 |        203 | 2024-01-05    |
+    -> |         103 |        202 | 2022-05-20    |
+    -> |         104 |        204 | 2025-02-10    |
+    -> |         105 |        203 | 2024-01-07    |
+    -> |         106 |        207 | 2022-04-15    |
+    -> |         107 |        205 | 2023-07-15    |
+    -> |         108 |        210 | 2022-09-10    |
+    -> |         109 |        208 | 2025-01-10    |
+    -> |         110 |        206 | 2021-11-05    |
+    -> +-------------+------------+---------------+
+    -> 10 rows in set (0.000 sec)
+    ->
+    -> MariaDB [assignment]> select concat(first_name,'  ',last_name)as full_name from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+-------------+------------+---------------+
+| employee_id | project_id | assign' at line 1
+MariaDB [assignment]> +----------------+
+    -> | full_name      |
+    -> +----------------+
+    -> | alice  johnson |
+    -> | bob  smith     |
+    -> | carol  adams   |
+    -> | david  lee     |
+    -> | eve  martins   |
+    -> | frank  green   |
+    -> | grace  brown   |
+    -> | hank  wilson   |
+    -> | ivy  clark     |
+    -> | jake  white    |
+    -> +----------------+
+    -> 10 rows in set (0.001 sec)
+    ->
+    -> MariaDB [assignment]> select lower(first_name)as first_name_lower,lower(last_name)as last_name_lower from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+----------------+
+| full_name      |
++----------------+
+| alice  johnson |
+| bo' at line 1
+MariaDB [assignment]> +------------------+-----------------+
+    -> | first_name_lower | last_name_lower |
+    -> +------------------+-----------------+
+    -> | alice            | johnson         |
+    -> | bob              | smith           |
+    -> | carol            | adams           |
+    -> | david            | lee             |
+    -> | eve              | martins         |
+    -> | frank            | green           |
+    -> | grace            | brown           |
+    -> | hank             | wilson          |
+    -> | ivy              | clark           |
+    -> | jake             | white           |
+    -> +------------------+-----------------+
+    -> 10 rows in set (0.001 sec)
+    ->
+    -> MariaDB [assignment]> select substring(first_name,1,3)as short_name from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+------------------+-----------------+
+| first_name_lower | last_name_lower |
++-' at line 1
+MariaDB [assignment]> +------------+
+    -> | short_name |
+    -> +------------+
+    -> | ali        |
+    -> | bob        |
+    -> | car        |
+    -> | dav        |
+    -> | eve        |
+    -> | fra        |
+    -> | gra        |
+    -> | han        |
+    -> | ivy        |
+    -> | jak        |
+    -> +------------+
+    -> 10 rows in set (0.000 sec)
+    ->
+    -> MariaDB [assignment]> select replace (email,'@company.com','@org.com')as updated_emailfrom employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+------------+
+| short_name |
++------------+
+| ali        |
+| bob        |
+| car' at line 1
+MariaDB [assignment]> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'employee' at line 1
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'ERROR 1064 (42000): You have an error in your SQL syntax' at line 1
+    -> MariaDB [assignment]> select replace (email,'@company.com','@org.com')as updated_email from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'the manual that corresponds to your MariaDB server version for the right syntax ' at line 1
+MariaDB [assignment]> +-----------------------+
+    -> | updated_email         |
+    -> +-----------------------+
+    -> | alice.johnson@org.com |
+    -> | bob.smith@org.com     |
+    -> | carol.adams@org.com   |
+    -> | david.lee@org.com     |
+    -> | eve.martins@org.com   |
+    -> | frank.green@org.com   |
+    -> | grace.brown@org.com   |
+    -> | hank.wilson@org.com   |
+    -> | ivy.clark@org.com     |
+    -> | jake.white@org.com    |
+    -> +-----------------------+
+    -> 10 rows in set (0.001 sec)
+    ->
+    -> MariaDB [assignment]> select trim(' hello sql ')as trimmed_string;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+-----------------------+
+| updated_email         |
++-----------------------+
+| ' at line 1
+MariaDB [assignment]> +----------------+
+    -> | trimmed_string |
+    -> +----------------+
+    -> | hello sql      |
+    -> +----------------+
+    -> 1 row in set (0.000 sec)
+    ->
+    -> MariaDB [assignment]> select length(concat(first_name,last_name))as full_name_length from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+----------------+
+| trimmed_string |
++----------------+
+| hello sql      |
++---' at line 1
+MariaDB [assignment]> +------------------+
+    -> | full_name_length |
+    -> +------------------+
+    -> |               12 |
+    -> |                8 |
+    -> |               10 |
+    -> |                8 |
+    -> |               10 |
+    -> |               10 |
+    -> |               10 |
+    -> |               10 |
+    -> |                8 |
+    -> |                9 |
+    -> +------------------+
+    -> 10 rows in set (0.001 sec)
+    ->
+    -> MariaDB [assignment]> select instr(email,'@')as at_position from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+------------------+
+| full_name_length |
++------------------+
+|               1' at line 1
+MariaDB [assignment]> +-------------+
+    -> | at_position |
+    -> +-------------+
+    -> |          14 |
+    -> |          10 |
+    -> |          12 |
+    -> |          10 |
+    -> |          12 |
+    -> |          12 |
+    -> |          12 |
+    -> |          12 |
+    -> |          10 |
+    -> |          11 |
+    -> +-------------+
+    -> 10 rows in set (0.001 sec)
+    ->
+    -> MariaDB [assignment]> alter table employee add gender varchar(100);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '+-------------+
+| at_position |
++-------------+
+|          14 |
+|          10 |
+' at line 1
+MariaDB [assignment]> Query OK, 0 rows affected (0.139 sec)
+    -> Records: 0  Duplicates: 0  Warnings: 0
+    ->
+    -> MariaDB [assignment]> select
+    ->     -> case where gender='male' then concat('mr.',first_name,'  ',last_name)
+    ->     -> when gender='female'then concat(mrs,first_name,'  ',last_name)
+    ->     -> else concat (first_name,'  ',last_name)
+    ->     -> end as titled_name from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'Query OK, 0 rows affected (0.139 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+Ma' at line 1
+MariaDB [assignment]> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'where gender='male' then concat('mr.',first_name,'  ',last_name)
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'ERROR 1064 (42000): You have an error in your SQL syntax' at line 1
+    '> when gender='fe' at line 2
+    '> MariaDB [assignment]> end as titled_name from employee;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'end as titled_name from employee' at line 1
+    '> MariaDB [assignment]> end as titled_name from employee;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'end as titled_name from employee' at line 1
+    '> MariaDB [assignment]> select case when gender = 'male' then concat('mr',first_name,'  'last_name) and when gender = 'female' then concat('mrs',first_name,'  ',last_name) else concat(first_name,'  ',last_name) end as titled-name from employee;
+    '> ERROR 1583 (42000): Incorrect parameters in the call to native function 'concat'
+    '> MariaDB [assignment]> select case when gender = 'male' then concat('mr',first_name,'  'last_name) when gender = 'female' then concat('mrs',first_name,'  ',last_name) else concat(first_name,'  ',last_name) end as titled-name from employee;
+    '> ERROR 1583 (42000): Incorrect parameters in the call to native function 'concat'
+    '> MariaDB [assignment]> select upper(project_name) as project_upper from projects;
+    '> +---------------------------+
+    '> | project_upper             |
+    '> +---------------------------+
+    '> | HR REVAMP                 |
+    '> | FINANCE AUTOMATION        |
+    '> | IT INFRASTRUCTURE UPGRADE |
+    '> | MARKETING BLITZ 2025      |
+    '> | LEGAL COMPLIANCE          |
+    '> | CUSTOMER PORTAL           |
+    '> | SALES BOOSTER             |
+    '> | R&D PILOT                 |
+    '> | PROCUREMENT STREAMLINE    |
+    '> | OPERATIONS STREAMLINE     |
+    '> +---------------------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select replace(project_name,'-',' ')as cleaned_project_name from projects;
+    '> +---------------------------+
+    '> | cleaned_project_name      |
+    '> +---------------------------+
+    '> | hr revamp                 |
+    '> | finance automation        |
+    '> | it infrastructure upgrade |
+    '> | marketing blitz 2025      |
+    '> | legal compliance          |
+    '> | customer portal           |
+    '> | sales booster             |
+    '> | R&D pilot                 |
+    '> | procurement streamline    |
+    '> | operations streamline     |
+    '> +---------------------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select concat('emp',first_name,' ',last-name,'(',department_name,')')as label from employee e
+    '>     -> join departments d on e.department_id=d.department_id;
+    '> ERROR 1054 (42S22): Unknown column 'last' in 'field list'
+    '> MariaDB [assignment]> select email,length(email) as email_length from employee;
+    '> +---------------------------+--------------+
+    '> | email                     | email_length |
+    '> +---------------------------+--------------+
+    '> | alice.johnson@company.com |           25 |
+    '> | bob.smith@company.com     |           21 |
+    '> | carol.adams@company.com   |           23 |
+    '> | david.lee@company.com     |           21 |
+    '> | eve.martins@company.com   |           23 |
+    '> | frank.green@company.com   |           23 |
+    '> | grace.brown@company.com   |           23 |
+    '> | hank.wilson@company.com   |           23 |
+    '> | ivy.clark@company.com     |           21 |
+    '> | jake.white@company.com    |           22 |
+    '> +---------------------------+--------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select substring-index(email,'1') as extracted_name from employee;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'index(email,'1') as extracted_name from employee' at line 1
+    '> MariaDB [assignment]> select substring-index(email,'@',1) as extracted_name from employee;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'index(email,'@',1) as extracted_name from employee' at line 1
+    '> MariaDB [assignment]> select substring-index(email,'@',1)as extracted_name from employee;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'index(email,'@',1)as extracted_name from employee' at line 1
+    '> MariaDB [assignment]> select substring_index(email,'@',1) as extracted_name from employee;;
+    '> +----------------+
+    '> | extracted_name |
+    '> +----------------+
+    '> | alice.johnson  |
+    '> | bob.smith      |
+    '> | carol.adams    |
+    '> | david.lee      |
+    '> | eve.martins    |
+    '> | frank.green    |
+    '> | grace.brown    |
+    '> | hank.wilson    |
+    '> | ivy.clark      |
+    '> | jake.white     |
+    '> +----------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> ERROR: No query specified
+    '>
+    '> MariaDB [assignment]> select concat(upper(last_name),',',first_name) as formatted_name from employee;
+    '> +----------------+
+    '> | formatted_name |
+    '> +----------------+
+    '> | JOHNSON,alice  |
+    '> | SMITH,bob      |
+    '> | ADAMS,carol    |
+    '> | LEE,david      |
+    '> | MARTINS,eve    |
+    '> | GREEN,frank    |
+    '> | BROWN,grace    |
+    '> | WILSON,hank    |
+    '> | CLARK,ivy      |
+    '> | WHITE,jake     |
+    '> +----------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select
+    '>     -> concat(first_name,' ',last_name,
+    '>     -> case
+    '>     -> when ep.project_id is not null and p.end_date is null then'(active)'else ''and)as name_status
+    '>     -> from employee e left join employee_projects ep on e.employee_id = ep.employee id
+    '>     -> left join projects p on ep.project_id = p.project_id;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')as name_status
+    -> from employee e left join employee_projects ep on e.employee_id ' at line 4
+    '> MariaDB [assignment]> select first_name, last_name, round(salary) as rounded_salary from employee;
+    '> +------------+-----------+----------------+
+    '> | first_name | last_name | rounded_salary |
+    '> +------------+-----------+----------------+
+    '> | alice      | johnson   |           4500 |
+    '> | bob        | smith     |           5200 |
+    '> | carol      | adams     |           6700 |
+    '> | david      | lee       |           3800 |
+    '> | eve        | martins   |           4000 |
+    '> | frank      | green     |           6000 |
+    '> | grace      | brown     |           4900 |
+    '> | hank       | wilson    |           3100 |
+    '> | ivy        | clark     |           2700 |
+    '> | jake       | white     |           3600 |
+    '> +------------+-----------+----------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select first_name< last_name from employee where mod(round(salary),2) = 0;
+    '> +-----------------------+
+    '> | first_name< last_name |
+    '> +-----------------------+
+    '> |                     1 |
+    '> |                     1 |
+    '> |                     0 |
+    '> |                     1 |
+    '> |                     1 |
+    '> |                     1 |
+    '> |                     0 |
+    '> |                     1 |
+    '> |                     0 |
+    '> |                     1 |
+    '> +-----------------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select project_name, datediff(end_date, start_date)as duration_daysfrom projects where end_date is not null;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'projects where end_date is not null' at line 1
+    '> MariaDB [assignment]> select project_name,datediff(end_date, start_date)as duration_daysfrom projects where end_date is not null;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'projects where end_date is not null' at line 1
+    '> MariaDB [assignment]> select project_name,datediff(end_date,start_date)as duration_daysfrom projects where end_date is not null;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'projects where end_date is not null' at line 1
+    '> MariaDB [assignment]> select project_name,datediff(end_date,start_date)as duration_daysfrom projects where end_date is not null;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'projects where end_date is not null' at line 1
+    '> MariaDB [assignment]> select abs(e1.salary - e2.salary) as salary_diff from employee e1 join employee e2 on e1.first_name = 'alice' and e2.first_name ='bob';
+    '> +-------------+
+    '> | salary_diff |
+    '> +-------------+
+    '> |         700 |
+    '> +-------------+
+    '> 1 row in set (0.002 sec)
+    '>
+    '> MariaDB [assignment]> select first_name, salary, salary * power(1,10,1) as increased_salary from employee;
+    '> ERROR 1582 (42000): Incorrect parameter count in the call to native function 'power'
+    '> MariaDB [assignment]> select round(rand() * 1000) as random id;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'id' at line 1
+    '> MariaDB [assignment]> select round(rand() * 1000) as random id;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'id' at line 1
+    '> MariaDB [assignment]> select round(rand() * 1000) as random_id;
+    '> +-----------+
+    '> | random_id |
+    '> +-----------+
+    '> |       157 |
+    '> +-----------+
+    '> 1 row in set (0.091 sec)
+    '>
+    '> MariaDB [assignment]> select first_name, salary, ceil(salary) as ceil_salary, floor(salary) as floor_salary from employee;
+    '> +------------+--------+-------------+--------------+
+    '> | first_name | salary | ceil_salary | floor_salary |
+    '> +------------+--------+-------------+--------------+
+    '> | alice      |   4500 |        4500 |         4500 |
+    '> | bob        |   5200 |        5200 |         5200 |
+    '> | carol      |   6700 |        6700 |         6700 |
+    '> | david      |   3800 |        3800 |         3800 |
+    '> | eve        |   4000 |        4000 |         4000 |
+    '> | frank      |   6000 |        6000 |         6000 |
+    '> | grace      |   4900 |        4900 |         4900 |
+    '> | hank       |   3100 |        3100 |         3100 |
+    '> | ivy        |   2700 |        2700 |         2700 |
+    '> | jake       |   3600 |        3600 |         3600 |
+    '> +------------+--------+-------------+--------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> alter table employee add phone_number varchar(15);
+    '> Query OK, 0 rows affected (0.171 sec)
+    '> Records: 0  Duplicates: 0  Warnings: 0
+    '>
+    '> MariaDB [assignment]> update employee set phone_number = '0789123456';
+    '> Query OK, 10 rows affected (0.025 sec)
+    '> Rows matched: 10  Changed: 10  Warnings: 0
+    '>
+    '> MariaDB [assignment]> select first_name, phone_number, length(phone_number) as digits from employee;
+    '> +------------+--------------+--------+
+    '> | first_name | phone_number | digits |
+    '> +------------+--------------+--------+
+    '> | alice      | 0789123456   |     10 |
+    '> | bob        | 0789123456   |     10 |
+    '> | carol      | 0789123456   |     10 |
+    '> | david      | 0789123456   |     10 |
+    '> | eve        | 0789123456   |     10 |
+    '> | frank      | 0789123456   |     10 |
+    '> | grace      | 0789123456   |     10 |
+    '> | hank       | 0789123456   |     10 |
+    '> | ivy        | 0789123456   |     10 |
+    '> | jake       | 0789123456   |     10 |
+    '> +------------+--------------+--------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select first_name, salary,
+    '>     -> case
+    '>     -> when salary >=5000 then'high'
+    '>     -> when salary >= 5000 then 'high'
+    '>     -> when salary >= 3000 then 'medium'
+    '>     -> else 'low'
+    '>     -> end as salary_category from employee;
+    '> +------------+--------+-----------------+
+    '> | first_name | salary | salary_category |
+    '> +------------+--------+-----------------+
+    '> | alice      |   4500 | medium          |
+    '> | bob        |   5200 | high            |
+    '> | carol      |   6700 | high            |
+    '> | david      |   3800 | medium          |
+    '> | eve        |   4000 | medium          |
+    '> | frank      |   6000 | high            |
+    '> | grace      |   4900 | medium          |
+    '> | hank       |   3100 | medium          |
+    '> | ivy        |   2700 | low             |
+    '> | jake       |   3600 | medium          |
+    '> +------------+--------+-----------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select first_name, salary, length(floor(salary)) as digit_count from employee;
+    '> +------------+--------+-------------+
+    '> | first_name | salary | digit_count |
+    '> +------------+--------+-------------+
+    '> | alice      |   4500 |           4 |
+    '> | bob        |   5200 |           4 |
+    '> | carol      |   6700 |           4 |
+    '> | david      |   3800 |           4 |
+    '> | eve        |   4000 |           4 |
+    '> | frank      |   6000 |           4 |
+    '> | grace      |   4900 |           4 |
+    '> | hank       |   3100 |           4 |
+    '> | ivy        |   2700 |           4 |
+    '> | jake       |   3600 |           4 |
+    '> +------------+--------+-------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select current_date() as today;
+    '> +------------+
+    '> | today      |
+    '> +------------+
+    '> | 2025-08-04 |
+    '> +------------+
+    '> 1 row in set (0.000 sec)
+    '>
+    '> MariaDB [assignment]> select first_name, datediff(curdate(), hire_date) as days_worked from employee;
+    '> +------------+-------------+
+    '> | first_name | days_worked |
+    '> +------------+-------------+
+    '> | alice      |        3795 |
+    '> | bob        |        2599 |
+    '> | carol      |        4711 |
+    '> | david      |        2038 |
+    '> | eve        |        2063 |
+    '> | frank      |        2949 |
+    '> | grace      |        3928 |
+    '> | hank       |        4551 |
+    '> | ivy        |        1435 |
+    '> | jake       |        1173 |
+    '> +------------+-------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select* from employee where year(hire_date) = year(curdate());
+    '> Empty set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select now() as current_datetime;
+    '> +---------------------+
+    '> | current_datetime    |
+    '> +---------------------+
+    '> | 2025-08-04 04:16:05 |
+    '> +---------------------+
+    '> 1 row in set (0.000 sec)
+    '>
+    '> MariaDB [assignment]> select first_name,
+    '>     -> year(hire_date) as hire_year,
+    '>     -> month(hire_date) as hire_month,
+    '>     -> day(hire_date) as hire_day from employee;
+    '> +------------+-----------+------------+----------+
+    '> | first_name | hire_year | hire_month | hire_day |
+    '> +------------+-----------+------------+----------+
+    '> | alice      |      2015 |          3 |       15 |
+    '> | bob        |      2018 |          6 |       23 |
+    '> | carol      |      2012 |          9 |       10 |
+    '> | david      |      2020 |          1 |        5 |
+    '> | eve        |      2019 |         12 |       11 |
+    '> | frank      |      2017 |          7 |        8 |
+    '> | grace      |      2014 |         11 |        2 |
+    '> | hank       |      2013 |          2 |       17 |
+    '> | ivy        |      2021 |          8 |       30 |
+    '> | jake       |      2022 |          5 |       19 |
+    '> +------------+-----------+------------+----------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select* from employee where hire_date < '2020-01-01';
+    '> +-------------+------------+-----------+---------------------------+------------+--------+---------------+--------+--------------+
+    '> | employee_id | first_name | last_name | email                     | hire_date  | salary | department_id | gender | phone_number |
+    '> +-------------+------------+-----------+---------------------------+------------+--------+---------------+--------+--------------+
+    '> |         101 | alice      | johnson   | alice.johnson@company.com | 2015-03-15 |   4500 |             1 | NULL   | 0789123456   |
+    '> |         102 | bob        | smith     | bob.smith@company.com     | 2018-06-23 |   5200 |             3 | NULL   | 0789123456   |
+    '> |         103 | carol      | adams     | carol.adams@company.com   | 2012-09-10 |   6700 |             2 | NULL   | 0789123456   |
+    '> |         105 | eve        | martins   | eve.martins@company.com   | 2019-12-11 |   4000 |             3 | NULL   | 0789123456   |
+    '> |         106 | frank      | green     | frank.green@company.com   | 2017-07-08 |   6000 |             8 | NULL   | 0789123456   |
+    '> |         107 | grace      | brown     | grace.brown@company.com   | 2014-11-02 |   4900 |             5 | NULL   | 0789123456   |
+    '> |         108 | hank       | wilson    | hank.wilson@company.com   | 2013-02-17 |   3100 |             6 | NULL   | 0789123456   |
+    '> +-------------+------------+-----------+---------------------------+------------+--------+---------------+--------+--------------+
+    '> 7 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select* from projects where end_date is not null
+    '>     -> and end_date >= curdate() - interval 30 day;
+    '> Empty set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select project_name, datediff(end_date, start_date) as total_days from projects where end_date is not null;
+    '> +------------------------+------------+
+    '> | project_name           | total_days |
+    '> +------------------------+------------+
+    '> | hr revamp              |       NULL |
+    '> | finance automation     |        350 |
+    '> | marketing blitz 2025   |       1976 |
+    '> | legal compliance       |        184 |
+    '> | customer portal        |        658 |
+    '> | sales booster          |        364 |
+    '> | procurement streamline |        245 |
+    '> | operations streamline  |        365 |
+    '> +------------------------+------------+
+    '> 8 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select concat(date_format('2025-07-23', '%'), ' ',
+    '>     -> day('2025-07-23'), ', ',
+    '>     -> year('2025-07-23') as formatted_date;
+    '> ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 3
+    '> MariaDB [assignment]> select project_name,
+    '>     -> case
+    '>     -> when end_date is null then 'ongoing'
+    '>     -> else 'completed'
+    '>     -> end as status from projects;
+    '> +---------------------------+-----------+
+    '> | project_name              | status    |
+    '> +---------------------------+-----------+
+    '> | hr revamp                 | completed |
+    '> | finance automation        | completed |
+    '> | it infrastructure upgrade | ongoing   |
+    '> | marketing blitz 2025      | completed |
+    '> | legal compliance          | completed |
+    '> | customer portal           | completed |
+    '> | sales booster             | completed |
+    '> | R&D pilot                 | ongoing   |
+    '> | procurement streamline    | completed |
+    '> | operations streamline     | completed |
+    '> +---------------------------+-----------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select first_name, salary,
+    '>     -> case
+    '>     -> when salary >= 5000 then 'high'
+    '>     -> when salary >= 3000 then 'medium'
+    '>     -> else 'low'
+    '>     -> end as salary_label from employee;
+    '> ERROR 2006 (HY000): MySQL server has gone away
+    '> No connection. Trying to reconnect...
+    '> Connection id:    16
+    '> Current database: assignment
+    '>
+    '> +------------+--------+--------------+
+    '> | first_name | salary | salary_label |
+    '> +------------+--------+--------------+
+    '> | alice      |   4500 | medium       |
+    '> | bob        |   5200 | high         |
+    '> | carol      |   6700 | high         |
+    '> | david      |   3800 | medium       |
+    '> | eve        |   4000 | medium       |
+    '> | frank      |   6000 | high         |
+    '> | grace      |   4900 | medium       |
+    '> | hank       |   3100 | medium       |
+    '> | ivy        |   2700 | low          |
+    '> | jake       |   3600 | medium       |
+    '> +------------+--------+--------------+
+    '> 10 rows in set (0.011 sec)
+    '>
+    '> MariaDB [assignment]> select first_name, coalesce(email, 'no email') as checked_email from employee;
+    '> +------------+---------------------------+
+    '> | first_name | checked_email             |
+    '> +------------+---------------------------+
+    '> | alice      | alice.johnson@company.com |
+    '> | bob        | bob.smith@company.com     |
+    '> | carol      | carol.adams@company.com   |
+    '> | david      | david.lee@company.com     |
+    '> | eve        | eve.martins@company.com   |
+    '> | frank      | frank.green@company.com   |
+    '> | grace      | grace.brown@company.com   |
+    '> | hank       | hank.wilson@company.com   |
+    '> | ivy        | ivy.clark@company.com     |
+    '> | jake       | jake.white@company.com    |
+    '> +------------+---------------------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select first_name, hire_date,
+    '>     -> case
+    '>     -> when hire_date < '2015-01-01' then 'veteran'
+    '>     -> else 'new'
+    '>     -> end as employee_type from employee;
+    '> +------------+------------+---------------+
+    '> | first_name | hire_date  | employee_type |
+    '> +------------+------------+---------------+
+    '> | alice      | 2015-03-15 | new           |
+    '> | bob        | 2018-06-23 | new           |
+    '> | carol      | 2012-09-10 | veteran       |
+    '> | david      | 2020-01-05 | new           |
+    '> | eve        | 2019-12-11 | new           |
+    '> | frank      | 2017-07-08 | new           |
+    '> | grace      | 2014-11-02 | veteran       |
+    '> | hank       | 2013-02-17 | veteran       |
+    '> | ivy        | 2021-08-30 | new           |
+    '> | jake       | 2022-05-19 | new           |
+    '> +------------+------------+---------------+
+    '> 10 rows in set (0.001 sec)
+    '>
+    '> MariaDB [assignment]> select first_name, d.department_name, coalesce(salary, 3000) as adjusted_salary from employee;
+    '> ERROR 1054 (42S22): Unknown column 'd.department_name' in 'field list'
+    '> MariaDB [assignment]> SELECT e.first_name,
+    '>     ->   CASE
+    '>     ->     WHEN ep.project_id IS NULL THEN 'Unassigned'
+    '>     ->     ELSE 'Assigned'
+    '>     ->   END AS project_status
+    '>     -> FROM employees e
+    '>     -> LEFT JOIN employee_projects ep ON e.employee_id = ep.employee_id;
+    '> ERROR 1146 (42S02): Table 'assignment.employees' doesn't exist
+    -> MariaDB [assignment]> SELECT first_name, salary,
+    ->     ->   CASE
+    ->     ->     WHEN salary >= 6000 THEN '30%'
+    ->     ->     WHEN salary >= 4000 THEN '20%'
+    ->     ->     ELSE '10%'
+    ->     ->   END AS tax_band
+    ->     -> FROM employees;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'the manual that corresponds to your MariaDB server version for the right syntax ' at line 1
+MariaDB [assignment]> ERROR 1146 (42S02): Table 'assignment.employees' doesn't exist
+    '> MariaDB [assignment]> select e.first_name,
+    '>     -> case
+    '>     -> when ep.project_id is null then 'unassigned' else 'addignment' end as oroject_status from employee e;
+    '> ERROR 1054 (42S22): Unknown column 'ep.project_id' in 'field list'
+    '> MariaDB [assignment]> select first_name, salary, case when salary >= 6000 then '30% when salary >= 4000 then '20%' else '10%' end as tax_band from employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'ERROR 1146 (42S02): Table 'assignment.employees' doesn't exist
+MariaDB [assignme' at line 1
+MariaDB [assignment]>     '> SELECT first_name, salary,
+    '>     '>   CASE
+    ->     '>     WHEN salary >= 6000 THEN '30%'
+    '>     '>     WHEN salary >= 4000 THEN '20%'
+    ->     '>     ELSE '10%'
+    '>     '>   END AS tax_band
+    ->     '> FROM employees;
+    '>    Bye
